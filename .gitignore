@@ -56,3 +56,8 @@ dkms.conf
 # My project build output
 exam
 exam.exe
+data/students.txt
+data/courses.txt
+data/rooms.txt
+data/enroll.txt
+data/config.txt
