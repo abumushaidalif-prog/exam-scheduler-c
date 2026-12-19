@@ -1,0 +1,52 @@
+#include "common.h"
+#include "data.h"
+#include "schedule.h"
+#include "seating.h"
+#include "fileio.h"
+
+int main(void) {
+    int ch;
+    loadData();
+
+    do {
+        printf("\n===== EXAM SCHEDULER =====\n");
+        printf("1. Add Student\n");
+        printf("2. Add Course\n");
+        printf("3. Add Room\n");
+        printf("4. Enroll Student\n");
+        printf("5. Generate Timetable\n");
+        printf("6. Allocate Seats\n");
+        printf("7. Show Timetable\n");
+        printf("8. Student Lookup\n");
+        printf("9. Room Seating Grid\n");
+        printf("0. Save & Exit\n");
+        printf("Choice: ");
+
+        if (scanf("%d", &ch) != 1) {
+            while (getchar() != '\n');
+            ch = -1;
+        }
+
+        switch (ch) {
+            case 1: addStudent(); break;
+            case 2: addCourse(); break;
+            case 3: addRoom(); break;
+            case 4: enrollStudent(); break;
+            case 5: buildConflictMatrix(); scheduleCourses(); break;
+            case 6: allocateRoomsAndSeats(); break;
+            case 7: printTimetable(); break;
+            case 8: {
+                int id;
+                printf("Student ID: ");
+                if (scanf("%d", &id) == 1) showStudentSchedule(id);
+                else while (getchar() != '\n');
+                break;
+            }
+            case 9: printRoomGrid(0, 0, 0); break;
+            case 0: saveData(); printf("Goodbye!\n"); break;
+            default: printf("Invalid choice!\n");
+        }
+    } while (ch != 0);
+
+    return 0;
+}
