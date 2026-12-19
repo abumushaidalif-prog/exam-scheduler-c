@@ -19,6 +19,7 @@ int main(void) {
         printf("7. Show Timetable\n");
         printf("8. Student Lookup\n");
         printf("9. Room Seating Grid\n");
+        printf("10. Show Enrollment Matrix\n");
         printf("0. Save & Exit\n");
         printf("Choice: ");
 
@@ -43,6 +44,7 @@ int main(void) {
                 break;
             }
             case 9: printRoomGrid(0, 0, 0); break;
+            case 10: printEnrollMatrix(); break;
             case 0: saveData(); printf("Goodbye!\n"); break;
             default: printf("Invalid choice!\n");
         }
