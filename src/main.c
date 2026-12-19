@@ -20,6 +20,8 @@ int main(void) {
         printf("8. Student Lookup\n");
         printf("9. Room Seating Grid\n");
         printf("10. Show Enrollment Matrix\n");
+        printf("11. Set Exam Days/Slots\n");
+        printf("12. Show Conflict Matrix\n");
         printf("0. Save & Exit\n");
         printf("Choice: ");
 
@@ -33,7 +35,11 @@ int main(void) {
             case 2: addCourse(); break;
             case 3: addRoom(); break;
             case 4: enrollStudent(); break;
-            case 5: buildConflictMatrix(); scheduleCourses(); break;
+            case 5:
+                buildConflictMatrix();
+                if (scheduleCourses())
+                    printf("Timetable generated successfully. Use menu 7 to view.\n");
+                break;
             case 6: allocateRoomsAndSeats(); break;
             case 7: printTimetable(); break;
             case 8: {
@@ -45,6 +51,8 @@ int main(void) {
             }
             case 9: printRoomGrid(0, 0, 0); break;
             case 10: printEnrollMatrix(); break;
+            case 11: setExamPeriod(); break;
+            case 12: printConflictMatrix(); break;
             case 0: saveData(); printf("Goodbye!\n"); break;
             default: printf("Invalid choice!\n");
         }
