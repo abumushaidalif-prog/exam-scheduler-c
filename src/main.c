@@ -17,11 +17,13 @@ int main(void) {
         printf("5. Generate Timetable\n");
         printf("6. Allocate Seats\n");
         printf("7. Show Timetable\n");
-        printf("8. Student Lookup\n");
+        printf("8. Student Lookup (exam schedule)\n");
         printf("9. Room Seating Grid\n");
         printf("10. Show Enrollment Matrix\n");
         printf("11. Set Exam Days/Slots\n");
         printf("12. Show Conflict Matrix\n");
+        printf("13. Student Seat Lookup\n");
+        printf("14. Room Utilization Report\n");
         printf("0. Save & Exit\n");
         printf("Choice: ");
 
@@ -49,10 +51,18 @@ int main(void) {
                 else while (getchar() != '\n');
                 break;
             }
-            case 9: printRoomGrid(0, 0, 0); break;
+            case 9: roomGridMenu(); break;
             case 10: printEnrollMatrix(); break;
             case 11: setExamPeriod(); break;
             case 12: printConflictMatrix(); break;
+            case 13: {
+                int id;
+                printf("Student ID: ");
+                if (scanf("%d", &id) == 1) printStudentSeat(id);
+                else while (getchar() != '\n');
+                break;
+            }
+            case 14: printUtilization(); break;
             case 0: saveData(); printf("Goodbye!\n"); break;
             default: printf("Invalid choice!\n");
         }
