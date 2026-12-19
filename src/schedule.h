@@ -5,5 +5,7 @@ void buildConflictMatrix(void);
 int  scheduleCourses(void);
 void printTimetable(void);
 void showStudentSchedule(int sid);
+void printConflictMatrix(void);
+void setExamPeriod(void);
 
 #endif
